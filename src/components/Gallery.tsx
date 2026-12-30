@@ -4,7 +4,17 @@ import './Gallery.css'
 
 // Full-size photos live in public/gallery, with matching previews in public/gallery/thumbs.
 // width and height are the preview's pixel size.
-const photos = [
+// An item with a video plays it in the viewer and uses its photo as the poster.
+type GalleryItem = { file: string; width: number; height: number; alt: string; video?: string }
+
+const photos: GalleryItem[] = [
+  {
+    file: 'davila-k1.jpg',
+    width: 450,
+    height: 800,
+    alt: 'Video of Fernando racing and winning at K1 Speed',
+    video: 'davila-k1.mp4',
+  },
   { file: 'img-5667.jpg', width: 640, height: 800, alt: 'Fernando raising one finger in his kart after a K1 Speed win' },
   { file: 'img-5922.jpg', width: 800, height: 533, alt: "Fernando's Mazda race car at speed past red and white barriers" },
   { file: 'img-5511.jpg', width: 640, height: 800, alt: 'Fernando leading a pack of karts through a corner' },
@@ -62,7 +72,11 @@ export default function Gallery() {
   const step = (offset: number) =>
     setActiveIndex((prev) => (prev === null ? prev : (prev + offset + photos.length) % photos.length))
 
+  // Arrow keys and drags on the video belong to its own playback controls.
+  const isOnVideo = (event: KeyboardEvent | TouchEvent) => event.target instanceof HTMLVideoElement
+
   const handleKeyDown = (event: KeyboardEvent) => {
+    if (isOnVideo(event)) return
     if (event.key === 'ArrowLeft') step(-1)
     if (event.key === 'ArrowRight') step(1)
   }
@@ -98,6 +112,7 @@ export default function Gallery() {
                 height={photo.height}
                 loading="lazy"
               />
+              {photo.video && <span className="gallery-play" aria-hidden="true"></span>}
             </button>
           ))}
         </div>
@@ -106,32 +121,44 @@ export default function Gallery() {
       <dialog
         ref={dialogRef}
         className="gallery-lightbox"
-        aria-label="Photo viewer"
+        aria-label="Gallery viewer"
         onClose={() => setActiveIndex(null)}
         onKeyDown={handleKeyDown}
         onClick={(event) => {
           if (event.target === event.currentTarget) close()
         }}
         onTouchStart={(event) => {
-          touchStartX.current = event.touches.length === 1 ? event.touches[0].clientX : null
+          touchStartX.current = event.touches.length === 1 && !isOnVideo(event) ? event.touches[0].clientX : null
         }}
         onTouchEnd={handleTouchEnd}
       >
         {activePhoto && activeIndex !== null && (
           <>
-            <img
-              key={activePhoto.file}
-              src={`${baseUrl}gallery/${activePhoto.file}`}
-              alt={activePhoto.alt}
-              className="gallery-lightbox-image"
-            />
+            {activePhoto.video ? (
+              <video
+                src={`${baseUrl}gallery/${activePhoto.video}`}
+                poster={`${baseUrl}gallery/${activePhoto.file}`}
+                aria-label={activePhoto.alt}
+                className="gallery-lightbox-media"
+                controls
+                autoPlay
+                playsInline
+              />
+            ) : (
+              <img
+                key={activePhoto.file}
+                src={`${baseUrl}gallery/${activePhoto.file}`}
+                alt={activePhoto.alt}
+                className="gallery-lightbox-media"
+              />
+            )}
             <button type="button" className="gallery-control gallery-close" aria-label="Close" onClick={close}>
               &times;
             </button>
             <button
               type="button"
               className="gallery-control gallery-prev"
-              aria-label="Previous photo"
+              aria-label="Previous"
               onClick={() => step(-1)}
             >
               &#8249;
@@ -139,7 +166,7 @@ export default function Gallery() {
             <button
               type="button"
               className="gallery-control gallery-next"
-              aria-label="Next photo"
+              aria-label="Next"
               onClick={() => step(1)}
             >
               &#8250;
