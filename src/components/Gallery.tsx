@@ -4,7 +4,8 @@ import './Gallery.css'
 
 // Full-size photos live in public/gallery, with matching previews in public/gallery/thumbs.
 // width and height are the preview's pixel size.
-// An item with a video plays it in the viewer and uses its photo as the poster.
+// An item with a video loops a small silent copy from thumbs in the grid, and plays the
+// full version with sound in the viewer. Its photo is the poster for both.
 type GalleryItem = { file: string; width: number; height: number; alt: string; video?: string }
 
 const photos: GalleryItem[] = [
@@ -47,6 +48,30 @@ const photos: GalleryItem[] = [
   { file: 'img-5501.jpg', width: 640, height: 800, alt: 'Fernando at speed along the straight in his kart' },
   { file: 'img-5677.jpg', width: 640, height: 800, alt: "Fernando's kart seen through a gap in the track barriers" },
 ]
+
+// Loads and plays only while on screen. Stays on the poster if the visitor prefers reduced motion.
+function VideoPreview({ src, poster, label }: { src: string; poster: string; label: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        // Browsers can refuse autoplay, for example in low power mode; the poster stays up.
+        video.play().catch(() => {})
+      } else {
+        video.pause()
+      }
+    })
+    observer.observe(video)
+
+    return () => observer.disconnect()
+  }, [])
+
+  return <video ref={videoRef} src={src} poster={poster} aria-label={label} muted loop playsInline preload="none" />
+}
 
 export default function Gallery() {
   const baseUrl = import.meta.env.BASE_URL
@@ -105,14 +130,24 @@ export default function Gallery() {
               style={{ '--ratio': photo.width / photo.height } as CSSProperties}
               onClick={() => setActiveIndex(index)}
             >
-              <img
-                src={`${baseUrl}gallery/thumbs/${photo.file}`}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="lazy"
-              />
-              {photo.video && <span className="gallery-play" aria-hidden="true"></span>}
+              {photo.video ? (
+                <>
+                  <VideoPreview
+                    src={`${baseUrl}gallery/thumbs/${photo.video}`}
+                    poster={`${baseUrl}gallery/thumbs/${photo.file}`}
+                    label={photo.alt}
+                  />
+                  <span className="gallery-play" aria-hidden="true"></span>
+                </>
+              ) : (
+                <img
+                  src={`${baseUrl}gallery/thumbs/${photo.file}`}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                />
+              )}
             </button>
           ))}
         </div>
