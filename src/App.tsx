@@ -4,6 +4,7 @@ import HeroSection from './components/HeroSection'
 import About from './components/About'
 import Partners from './components/Partners'
 import Calendar from './components/Calendar'
+import Gallery from './components/Gallery'
 import Contact from './components/Contact'
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
       <About />
       <Partners />
       <Calendar />
+      <Gallery />
       <Contact />
     </div>
   )

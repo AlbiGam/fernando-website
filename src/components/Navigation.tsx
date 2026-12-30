@@ -46,6 +46,9 @@ export default function Navigation() {
             <a href="#calendar" className="nav-link">CALENDAR</a>
           </li>
           <li className="nav-item">
+            <a href="#gallery" className="nav-link">GALLERY</a>
+          </li>
+          <li className="nav-item">
             <a href="#contact" className="nav-link">CONTACT</a>
           </li>
         </ul>
@@ -63,6 +66,9 @@ export default function Navigation() {
           </li>
           <li className="nav-item">
             <a href="#calendar" className="nav-link" onClick={closeMenu}>CALENDAR</a>
+          </li>
+          <li className="nav-item">
+            <a href="#gallery" className="nav-link" onClick={closeMenu}>GALLERY</a>
           </li>
           <li className="nav-item">
             <a href="#contact" className="nav-link" onClick={closeMenu}>CONTACT</a>
