@@ -24,6 +24,10 @@ const calendarEvents = [
   { date: 'SEPTEMBER 27', event: 'CKPR Championship', status: 'finished', result: '2ND' },
   { date: 'OCTOBER 24', event: 'CKPR Championship', status: 'finished', result: '1ST' },
   { date: 'NOVEMBER 5', event: 'K1 GP Challenge', status: 'finished', result: '1ST' },
+  { date: 'NOVEMBER 27', event: 'K1 Speed GP Challenge Canovanas', status: 'finished', result: '1ST' },
+  { date: 'DECEMBER 9', event: 'Final K1 GP Caguas', status: 'finished', result: '1ST' },
+  { date: 'DECEMBER 18', event: 'Spec Miata Test at The FIRM', status: 'finished', result: '' },
+  { date: 'DECEMBER 19', event: 'OKC 12 Hour Endurance', status: 'finished', result: '9TH' },
 ]
 
 export default function Calendar() {
