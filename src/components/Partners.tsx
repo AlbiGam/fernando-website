@@ -23,6 +23,13 @@ const partners = [
       'The biggest antique car club in America that preserves the history and original state of some of the rarest cars in the world.',
     logo: 'aaca-logo.webp',
   },
+  {
+    category: 'PARTNER',
+    name: 'ACTIVE ASSETS AGENCY',
+    description:
+      'Insurance agency specializing in health, life, property, and commercial insurance, offering personalized coverage and financial protection for individuals, families, and businesses.',
+    logo: 'active-assets-logo.png',
+  },
 ]
 
 export default function Partners() {
