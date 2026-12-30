@@ -11,10 +11,11 @@ const partners = [
   },
   {
     category: 'SPONSOR',
-    name: 'BANCO POPULAR',
-    description: 'Biggest financial service provider in Puerto Rico for over 100 years.',
-    logo: 'banco-popular-logo.jpg',
-    website: 'https://www.popular.com',
+    name: 'POPULAR MORTGAGE',
+    description:
+      'Popular Mortgage, a division of Banco Popular de Puerto Rico, provides mortgage financing solutions for home purchases and refinancing, offering personalized guidance throughout the home-buying process.',
+    logo: 'popular-mortgage-logo.png',
+    website: 'https://www.popular.com/en/mortgages/',
   },
   {
     category: 'SPONSOR',
